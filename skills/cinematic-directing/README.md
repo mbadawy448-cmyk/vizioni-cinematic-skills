@@ -1,0 +1,3 @@
+# Cinematic Directing
+
+Portable Agent Skill for dramatic interpretation, performance, staging, perceptual clarity, pacing, sound intention and production handoff. Independent of any video generator. Install the folder as a skill or upload a ZIP containing this folder in a compatible client. Uses the screenwriting story package v0.1.0 when available, but also works from ordinary scripts. The direction package v0.1.0 is a provisional Vizioni contract, not an industry standard. The skill does not generate paid media or dictate technical cinematography. No runtime dependencies. See references/sources.md for evidence scope and THIRD_PARTY_NOTICES.md for rights. Version 0.1.0 is an initial implementation; no model benchmark or audience test is claimed.

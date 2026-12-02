@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vizioni visual package v0.1",
+  "description": "Provisional art-direction handoff; semantic reference and approval checks required.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "episode_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "story_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "direction_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canon_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected",
+        "stale"
+      ]
+    },
+    "approval_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "style_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "character",
+              "costume",
+              "environment",
+              "prop",
+              "style",
+              "scale",
+              "other"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "proposed",
+              "approved",
+              "rejected",
+              "stale"
+            ]
+          },
+          "approval_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_variation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rights_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "view": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pointer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "access": {
+                  "enum": [
+                    "private",
+                    "public",
+                    "unresolved"
+                  ]
+                },
+                "rights_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "draft",
+                    "proposed",
+                    "approved",
+                    "rejected",
+                    "stale"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "view",
+                "pointer",
+                "access",
+                "rights_note",
+                "status"
+              ]
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "asset_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "asset_id",
+                "revision"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "revision",
+          "parent_id",
+          "status",
+          "approval_note",
+          "description",
+          "locks",
+          "allowed_variation",
+          "rights_constraints",
+          "references",
+          "dependencies"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "approval_note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "#/$defs/id"
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "uniqueItems": true
+          },
+          "state_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "proposed",
+              "approved",
+              "rejected",
+              "stale"
+            ]
+          },
+          "approval_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "scene_id",
+          "asset_ids",
+          "state_notes",
+          "status",
+          "approval_note"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "approval_note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "episode_id",
+    "revision",
+    "story_revision",
+    "direction_revision",
+    "canon_revision",
+    "status",
+    "approval_note",
+    "style_rules",
+    "assumptions",
+    "constraints",
+    "assets",
+    "scenes",
+    "open_questions",
+    "sources"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

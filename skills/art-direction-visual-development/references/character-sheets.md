@@ -1,0 +1,16 @@
+# Character reference sheets
+## Identity first
+For a fictional design use an approved description and primary view. For a real-person-inspired design use consented, authorized photos under the relevant privacy rules. Describe observable, non-sensitive features only: face contour, relative eye and brow shape, nose and mouth silhouette, hairline, hair texture, proportions and visible marks. Lighting, focal perspective, expression, occlusion and age can change apparent features; do not interpret them as permanent anatomy. Never claim identity verification or perfect matching. Do not identify unknown real people.
+
+Use an identity anchor (neutral front or 3/4 face, relaxed expression, uncluttered background, suitable resolution) and a full-body anchor in a known neutral stance. If costume obscures the face, maintain a separate approved unmasked anchor. If different reference photos disagree, list the discrepancy and ask the owner to select a source; unseen profiles stay provisional. Avoid averaging a distinctive face into a generic one. Record which anchor establishes each feature.
+
+## Sheet specification
+- Identity sheet: front, 3/4 left and right, profile(s) and back of head as needed; neutral expression and consistent hair. Do not mirror asymmetric features.
+- Body turnaround: front, side and back, plus 3/4 if useful. Consistent scale, neutral standing posture, level ground and stable apparent proportions. Use a guide line for height and major landmarks; neutral camera and perspective are recommendations, not a guarantee of orthographic geometry.
+- Expression sheet: neutral, joy, concern, surprise, concentration and other story-relevant expressions. Keep facial anatomy and age stable; expression must not become a new face. Use separate plates where detail would be lost.
+- Outfit sheets: per look ID, full body, rear and side views, seam or closure details, accessories, approved mask states if applicable. Preserve base character ID and anatomy.
+- Scale/relationship sheet: approved relative heights, posture and silhouette across the cast. If heights are unknown mark relative proportions provisional rather than measuring from arbitrary generated images.
+- Action/pose sheet: a small set of repeatable story-relevant poses, range-of-motion limits, handedness if established and any equipment deployment state. Avoid implying impossible mechanics are validated.
+
+## Generation and review
+Generate/retrieve the primary anchor only when authorized. After approval derive individual views from it and any other relevant authorized references; avoid independently inventing each angle from text. If a provider supports multi-reference conditioning, choose the smallest set that covers the visible angle and look. Never promise exact matching from a seed or use a face-similarity score as proof. Prefer side-by-side inspection at equivalent crop and expression; check facial proportions, hair, age presentation, body scale, handedness, costume and markings. Record specific mismatches, block identity-changing errors, and repair the affected view before it becomes an anchor. A single attractive collage is not sufficient if individual angles disagree. Use separate approved images plus a presentation sheet for browsing. If an anchor changes, mark derived images stale and request review.

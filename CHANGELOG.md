@@ -1,4 +1,14 @@
 # Changelog
+
+## 0.3.0 — 2026-12-02 (release candidate)
+- Add art-direction-visual-development: character and costume sheets, reusable environments, visual identity, rights-aware references, asset revisions and structured handoff.
+- Extend static validator for the visual contract and dependency checks.
+- No model benchmark, live Claude install, or paid generation performed.
+## 0.2.0 — 2026-12-02 (release candidate)
+- Add Cinematic Directing: dramatic interpretation, performance, staging, attention, editorial rhythm and production handoff.
+- Add direction-package contract and static checks; preserve story-package v0.1.0.
+- No live model testing or paid generation performed.
+
 ## 0.1.0 — 2026-12-02 (release candidate)
 - First screenwriting skill: modular craft and family-animation guides, evidence notes, templates, structured story-package contract.
 - Repository scaffold, local validator, CI workflow, licensing and privacy guidelines.

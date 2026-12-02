@@ -1,0 +1,4 @@
+# Art Direction & Visual Development
+Version 0.1.0 — release candidate. Independent Agent Skill for character identity and model sheets, wardrobe, props, environments, art bibles, source-aware heritage design, reusable reference assets and cross-skill handoffs.
+
+Install the skill folder or its standalone ZIP in an Agent Skills-compatible client. It has no runtime dependency or required generation provider. Read SKILL.md first; load references by task. Private assets and approvals belong to the project workspace, not this public skill. The JSON contract is provisional and supports stable IDs and pinned revisions. Static validation does not establish actual visual fidelity, credit savings, platform compatibility or audience outcomes. See references/sources.md for sources and THIRD_PARTY_NOTICES.md for rights.

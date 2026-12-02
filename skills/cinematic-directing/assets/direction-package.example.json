@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "episode_id": null,
+  "revision": "D01",
+  "story_revision": "S01",
+  "canon_revision": null,
+  "status": "proposed",
+  "approval_note": null,
+  "assumptions": [
+    "Illustrative scene; timing is estimated."
+  ],
+  "constraints": [
+    "Preserve authored events."
+  ],
+  "scenes": [
+    {
+      "scene_id": "SC01",
+      "character_ids": [
+        "A"
+      ],
+      "asset_ids": [
+        "BOX"
+      ],
+      "location_id": "ROOM",
+      "entry_state": [
+        "A stands beside table; box closed."
+      ],
+      "exit_state": [
+        "A sees the note inside the open box."
+      ],
+      "objective": "Discover the contents.",
+      "viewer_knowledge_before": "Box contents unknown.",
+      "viewer_knowledge_after": "A has found a note.",
+      "emotional_intent": "Curiosity gives way to recognition.",
+      "geography": "Table beside door; keep A oriented toward box.",
+      "beats": [
+        {
+          "id": "SC01.B01",
+          "character_ids": [
+            "A"
+          ],
+          "stimulus": "Closed box.",
+          "playable_action": "Approach and lift the lid.",
+          "reaction_outcome": "A notices a note.",
+          "attention_target": "Box then note.",
+          "estimated_seconds": 4,
+          "blocking_change": "A stops beside table."
+        }
+      ],
+      "coverage": [
+        {
+          "id": "SC01.C01",
+          "beat_ids": [
+            "SC01.B01"
+          ],
+          "function": "Orient the space and reveal the contents.",
+          "focal_subject": "A and box",
+          "spatial_intent": "Maintain the table and door relationship.",
+          "transition_purpose": "Let recognition register.",
+          "priority": "essential",
+          "risk": "Hand-object interaction may need simplification."
+        }
+      ],
+      "sound_intent": "Quiet room; soft lid sound.",
+      "rhythm": "Allow recognition before cutting.",
+      "estimated_seconds": 4,
+      "risks": [
+        "Confirm contact feasibility with chosen tool."
+      ]
+    }
+  ],
+  "open_questions": [
+    "Confirm approved asset references."
+  ]
+}

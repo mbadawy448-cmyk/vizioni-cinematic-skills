@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vizioni direction package v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "episode_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "story_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canon_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected"
+      ]
+    },
+    "approval_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "character_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entry_state": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exit_state": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1
+          },
+          "viewer_knowledge_before": {
+            "type": "string"
+          },
+          "viewer_knowledge_after": {
+            "type": "string"
+          },
+          "emotional_intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "geography": {
+            "type": "string"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                },
+                "character_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                  },
+                  "uniqueItems": true
+                },
+                "stimulus": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "playable_action": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reaction_outcome": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attention_target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "estimated_seconds": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "blocking_change": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "character_ids",
+                "stimulus",
+                "playable_action",
+                "reaction_outcome",
+                "attention_target",
+                "estimated_seconds",
+                "blocking_change"
+              ]
+            }
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                },
+                "beat_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "function": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "focal_subject": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "spatial_intent": {
+                  "type": "string"
+                },
+                "transition_purpose": {
+                  "type": "string"
+                },
+                "priority": {
+                  "enum": [
+                    "essential",
+                    "optional"
+                  ]
+                },
+                "risk": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "beat_ids",
+                "function",
+                "focal_subject",
+                "spatial_intent",
+                "transition_purpose",
+                "priority",
+                "risk"
+              ]
+            }
+          },
+          "sound_intent": {
+            "type": "string"
+          },
+          "rhythm": {
+            "type": "string"
+          },
+          "estimated_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "scene_id",
+          "character_ids",
+          "asset_ids",
+          "location_id",
+          "entry_state",
+          "exit_state",
+          "objective",
+          "viewer_knowledge_before",
+          "viewer_knowledge_after",
+          "emotional_intent",
+          "geography",
+          "beats",
+          "coverage",
+          "sound_intent",
+          "rhythm",
+          "estimated_seconds",
+          "risks"
+        ]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "episode_id",
+    "revision",
+    "story_revision",
+    "canon_revision",
+    "status",
+    "approval_note",
+    "assumptions",
+    "constraints",
+    "scenes",
+    "open_questions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

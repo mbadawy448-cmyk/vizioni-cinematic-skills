@@ -39,6 +39,56 @@ def validate(folder):
         for scene in scenes:
             assert set(scene['character_ids']) <= set(example['character_ids'])
             assert all(d['speaker_id'] in scene['character_ids'] for d in scene['dialogue'])
+    direction_schema = folder / 'assets/direction-package.schema.json'
+    if direction_schema.exists():
+        schema = json.loads(direction_schema.read_text())
+        Draft202012Validator.check_schema(schema)
+        example = json.loads((folder / 'assets/direction-package.example.json').read_text())
+        validator = Draft202012Validator(schema)
+        validator.validate(example)
+        assert not validator.is_valid(dict(example, status='approved', approval_note=None))
+        assert len({s['scene_id'] for s in example['scenes']}) == len(example['scenes'])
+        beat_ids, coverage_ids = set(), set()
+        for scene in example['scenes']:
+            ids = {b['id'] for b in scene['beats']}
+            cov = {c['id'] for c in scene['coverage']}
+            assert len(ids) == len(scene['beats']) and len(cov) == len(scene['coverage'])
+            assert not (ids & beat_ids or cov & coverage_ids)
+            beat_ids.update(ids)
+            coverage_ids.update(cov)
+            assert all(set(b['character_ids']) <= set(scene['character_ids']) for b in scene['beats'])
+            assert all(set(c['beat_ids']) <= ids for c in scene['coverage'])
+    visual_schema = folder / 'assets/visual-package.schema.json'
+    if visual_schema.exists():
+        schema = json.loads(visual_schema.read_text())
+        Draft202012Validator.check_schema(schema)
+        example = json.loads((folder / 'assets/visual-package.example.json').read_text())
+        validator = Draft202012Validator(schema)
+        validator.validate(example)
+        assert not validator.is_valid(dict(example, status='approved', approval_note=None))
+        assets = {a['id']: a for a in example['assets']}
+        assert len(assets) == len(example['assets'])
+        assert len({s['scene_id'] for s in example['scenes']}) == len(example['scenes'])
+        def check_dependencies(aid, active):
+            assert aid not in active, f'Cyclic dependency: {aid}'
+            asset = assets[aid]
+            parent = asset['parent_id']
+            assert parent is None or (parent in assets and parent != aid)
+            assert len({r['id'] for r in asset['references']}) == len(asset['references'])
+            for dep in asset['dependencies']:
+                target = assets[dep['asset_id']]
+                assert target['revision'] == dep['revision']
+                if asset['status'] == 'approved':
+                    assert target['status'] == 'approved'
+                check_dependencies(dep['asset_id'], active | {aid})
+        for aid in assets:
+            check_dependencies(aid, set())
+        for scene in example['scenes']:
+            assert set(scene['asset_ids']) <= set(assets)
+            if scene['status'] == 'approved':
+                assert all(assets[aid]['status'] == 'approved' for aid in scene['asset_ids'])
+        if example['status'] == 'approved':
+            assert all(s['status'] == 'approved' for s in example['scenes'])
     print(f'PASS {folder.name}: {len(raw.splitlines())} lines; description {len(meta["description"])} chars; links and applicable schema checked')
 
 if __name__ == '__main__':

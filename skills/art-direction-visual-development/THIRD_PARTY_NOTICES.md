@@ -1,0 +1,2 @@
+# Third-party notices
+Original instructions, templates, schemas and examples in this folder are offered under Apache-2.0. The Disney Animation, W3C, Agent Skills and Shuohao resources linked in references/sources.md remain subject to their respective rights. No third-party images, books, code or verbatim instructions are bundled. References to products or studios do not imply affiliation, endorsement or permission to reproduce their visual assets.
