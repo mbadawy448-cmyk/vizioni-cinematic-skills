@@ -1,0 +1,467 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "episode_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "canon_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "enum": [
+        "preflight",
+        "take-review",
+        "rough-cut",
+        "master-review"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected"
+      ]
+    },
+    "approval_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "blocked",
+        "changes-required",
+        "review-incomplete",
+        "ready-for-owner-review"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "story",
+              "direction",
+              "visual",
+              "shot",
+              "media",
+              "delivery",
+              "other"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "proposed",
+              "approved",
+              "rejected"
+            ]
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "role",
+          "revision",
+          "status",
+          "locator"
+        ]
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "unverified",
+              "not-applicable"
+            ]
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "result",
+          "critical",
+          "evidence"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "category": {
+            "enum": [
+              "narrative",
+              "visual",
+              "coverage",
+              "edit",
+              "motion",
+              "audio",
+              "delivery",
+              "rights-safety",
+              "handoff",
+              "other"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "advisory"
+            ]
+          },
+          "evidence_kind": {
+            "enum": [
+              "observed",
+              "risk",
+              "unverified"
+            ]
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scene_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "shot_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "enum": [
+              "writer",
+              "director",
+              "art-direction",
+              "cinematography",
+              "editor-audio",
+              "producer",
+              "other"
+            ]
+          },
+          "repair": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retest": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "repair-proposed",
+              "repair-pending-review",
+              "verified-fixed",
+              "accepted-deviation",
+              "not-an-issue"
+            ]
+          },
+          "resolution_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "evidence_kind",
+          "source_revision",
+          "locator",
+          "scene_ids",
+          "shot_ids",
+          "asset_ids",
+          "observation",
+          "expected",
+          "impact",
+          "owner",
+          "repair",
+          "retest",
+          "status",
+          "resolution_note"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified-fixed",
+                    "accepted-deviation",
+                    "not-an-issue"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "resolution_note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evidence_kind": {
+                  "const": "observed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "episode_id",
+    "canon_revision",
+    "revision",
+    "stage",
+    "scope",
+    "status",
+    "approval_note",
+    "verdict",
+    "sources",
+    "checks",
+    "findings",
+    "limitations",
+    "open_questions"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vizioni QC report v0.1",
+  "description": "Audit contract; not authorization for production or release.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "findings": {
+            "contains": {
+              "properties": {
+                "severity": {
+                  "const": "blocker"
+                },
+                "status": {
+                  "enum": [
+                    "open",
+                    "repair-proposed",
+                    "repair-pending-review"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verdict": {
+            "const": "blocked"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "ready-for-owner-review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "minItems": 1,
+            "not": {
+              "contains": {
+                "properties": {
+                  "critical": {
+                    "const": true
+                  },
+                  "result": {
+                    "enum": [
+                      "fail",
+                      "unverified"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "findings": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "blocker",
+                      "major"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "open",
+                      "repair-proposed",
+                      "repair-pending-review"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "revision": "S01",
+  "canon_revision": null,
+  "episode_id": null,
+  "title": "The Note in the Box",
+  "format": "short animation",
+  "audience": "family; illustrative only",
+  "language": "en",
+  "status": "proposed",
+  "approval_note": null,
+  "requested_seconds": 4,
+  "estimated_seconds": 4,
+  "timing_assumptions": [
+    "Estimated action duration; no rendered media."
+  ],
+  "constraints": [
+    "Preserve authored events; no generation authorized."
+  ],
+  "assumptions": [
+    "Fictional plan only."
+  ],
+  "character_ids": [
+    "A"
+  ],
+  "scenes": [
+    {
+      "id": "SC01",
+      "heading": "INT. ROOM - DAY",
+      "purpose": "Orient and reveal contents.",
+      "character_ids": [
+        "A"
+      ],
+      "location_id": "ROOM",
+      "asset_ids": [
+        "BOX"
+      ],
+      "action": "A opens the box and notices a note.",
+      "dialogue": [],
+      "entry_state": [
+        "A beside table; box closed."
+      ],
+      "exit_state": [
+        "A sees the note inside the open box."
+      ],
+      "dependencies": [],
+      "setup_ids": [],
+      "payoff_ids": [],
+      "estimated_seconds": 4,
+      "status": "proposed",
+      "approval_note": null,
+      "objective": "Discover contents.",
+      "resistance": "Contents hidden by lid.",
+      "turning_choice": "A lifts lid.",
+      "emotional_intent": "Curiosity gives way to recognition."
+    }
+  ],
+  "decisions": [],
+  "open_questions": [
+    "Confirm reference and approval."
+  ],
+  "sources": []
+}

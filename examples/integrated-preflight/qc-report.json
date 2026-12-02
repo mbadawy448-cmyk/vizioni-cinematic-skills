@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "episode_id": null,
+  "canon_revision": null,
+  "revision": "Q01",
+  "stage": "preflight",
+  "scope": "Fictional SC01, shot SC01.SH01, plan only",
+  "status": "proposed",
+  "approval_note": null,
+  "verdict": "blocked",
+  "sources": [
+    {
+      "role": "story",
+      "revision": "S01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "direction",
+      "revision": "D01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "visual",
+      "revision": "V01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "shot",
+      "revision": "C01",
+      "status": "proposed",
+      "locator": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "QC-C01",
+      "category": "handoff",
+      "result": "pass",
+      "critical": true,
+      "evidence": "Fixture revision and ID links match."
+    },
+    {
+      "id": "QC-C02",
+      "category": "asset-approval",
+      "result": "fail",
+      "critical": true,
+      "evidence": "Visual asset A reference A-front remains proposed and unresolved."
+    },
+    {
+      "id": "QC-C03",
+      "category": "rendered-media",
+      "result": "unverified",
+      "critical": false,
+      "evidence": "No footage requested or supplied; motion and audio not reviewed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "QC-F01",
+      "category": "visual",
+      "severity": "blocker",
+      "evidence_kind": "observed",
+      "source_revision": "V01",
+      "locator": "visual-package.assets[id=A].references[id=A-front]",
+      "scene_ids": [
+        "SC01"
+      ],
+      "shot_ids": [
+        "SC01.SH01"
+      ],
+      "asset_ids": [
+        "A"
+      ],
+      "observation": "Master identity reference is unresolved and proposed.",
+      "expected": "Approved authorized reference before production uses the identity lock.",
+      "impact": "Cannot verify approved identity in the intended take.",
+      "owner": "art-direction",
+      "repair": "Resolve and approve the reference; update affected shot reference IDs after authorization.",
+      "retest": "Check reference access, rights, approval and dependent shot revision.",
+      "status": "open",
+      "resolution_note": null
+    }
+  ],
+  "limitations": [
+    "Fictional plan only; no images, clips or sound inspected.",
+    "No measured credits, quality score or token consumption."
+  ],
+  "open_questions": [
+    "Confirm authorized reference and production approval."
+  ]
+}

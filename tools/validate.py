@@ -129,10 +129,82 @@ def validate(folder):
                 target = assets[a['asset_id']]
                 assert a['revision'] == target['revision']
                 assert set(a['reference_ids']) <= {r['id'] for r in target['references']}
+    qc_schema = folder / 'assets/qc-report.schema.json'
+    if qc_schema.exists():
+        schema = json.loads(qc_schema.read_text())
+        Draft202012Validator.check_schema(schema)
+        example = json.loads((folder / 'assets/qc-report.example.json').read_text())
+        validator = Draft202012Validator(schema)
+        validator.validate(example)
+        assert not validator.is_valid(dict(example, verdict='ready-for-owner-review'))
+        assert not validator.is_valid(dict(example, status='approved', approval_note=None))
+        assert not validator.is_valid(dict(example, findings=[dict(example['findings'][0], locator=None)]))
+        for field in ('findings', 'checks'):
+            assert len({x['id'] for x in example[field]}) == len(example[field])
     print(f'PASS {folder.name}: {len(raw.splitlines())} lines; description {len(meta["description"])} chars; links and applicable schema checked')
+
+def validate_integrated_fixture():
+    """Validate the bundled fictional cross-skill fixture; not media or model quality."""
+    fixture = ROOT / 'examples/integrated-preflight'
+    contracts = {'story': ('screenwriting-story-architecture', 'story-package'),
+                 'direction': ('cinematic-directing', 'direction-package'),
+                 'visual': ('art-direction-visual-development', 'visual-package'),
+                 'shot': ('cinematography', 'shot-package'),
+                 'qc': ('continuity-quality-control', 'qc-report')}
+    data = {}
+    for role, (folder, base) in contracts.items():
+        schema = json.loads((ROOT / 'skills' / folder / 'assets' / (base + '.schema.json')).read_text())
+        data[role] = json.loads((fixture / (base + '.json')).read_text())
+        Draft202012Validator(schema).validate(data[role])
+    story, direction, visual, shot, qc = (data[x] for x in ('story','direction','visual','shot','qc'))
+    for field in ('project_id','episode_id','canon_revision'):
+        assert len({x[field] for x in data.values()}) == 1, field
+    for downstream, upstream in [('direction','story'),('visual','story'),('visual','direction'),('shot','story'),('shot','direction'),('shot','visual')]:
+        assert data[downstream][upstream + '_revision'] == data[upstream]['revision'], (downstream, upstream)
+    def index(rows, key):
+        result = {r[key]:r for r in rows}
+        assert len(result) == len(rows), key
+        return result
+    ss = index(story['scenes'],'id'); ds = index(direction['scenes'],'scene_id'); vs = index(visual['scenes'],'scene_id')
+    assets = index(visual['assets'],'id'); shots = index(shot['shots'],'shot_id')
+    assert set(ss) == set(ds) == set(vs)
+    for sid, s in ss.items():
+        d, v = ds[sid], vs[sid]
+        assert set(d['character_ids']) == set(s['character_ids']) <= set(story['character_ids'])
+        assert d['location_id'] == s['location_id']
+        assert set(d['asset_ids']) == set(s['asset_ids'])
+        needed = set(s['asset_ids']) | set(s['character_ids']) | ({s['location_id']} if s['location_id'] else set())
+        assert needed <= set(v['asset_ids']) <= set(assets)
+        coverage = index(d['coverage'],'id'); beats = index(d['beats'],'id')
+        covered = set()
+        for sh in shots.values():
+            assert sh['scene_id'] in ds
+            if sh['scene_id'] != sid: continue
+            assert set(sh['character_ids']) <= set(d['character_ids'])
+            assert set(sh['beat_ids']) <= set(beats)
+            assert set(sh['coverage_ids']) <= set(coverage)
+            assert set(a['asset_id'] for a in sh['assets']) <= set(v['asset_ids'])
+            for a in sh['assets']:
+                target = assets[a['asset_id']]
+                assert a['revision'] == target['revision']
+                assert set(a['reference_ids']) <= {r['id'] for r in target['references']}
+            covered.update(sh['coverage_ids'])
+        assert {k for k,c in coverage.items() if c['priority']=='essential'} <= covered
+    for source in qc['sources']:
+        target = data[source['role']]
+        assert source['revision'] == target['revision'] and source['status'] == target['status']
+    for f in qc['findings']:
+        assert set(f['scene_ids']) <= set(ss)
+        assert set(f['shot_ids']) <= set(shots)
+        assert set(f['asset_ids']) <= set(assets)
+        assert f['source_revision'] in {p['revision'] for p in data.values()}
+    assert qc['verdict'] == 'blocked' and any(a['status'] != 'approved' for a in assets.values())
+    print('PASS integrated preflight: five schemas, shared revisions, scene/asset/beat/coverage IDs and QC gate checked')
 
 if __name__ == '__main__':
     folders = sorted(p.parent for p in (ROOT / 'skills').glob('*/SKILL.md'))
     assert folders, 'No skills found'
     for folder in folders:
         validate(folder)
+
+    validate_integrated_fixture()

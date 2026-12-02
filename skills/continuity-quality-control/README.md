@@ -1,0 +1,3 @@
+# Continuity & Quality Control
+
+Vizioni AI Studio, v0.1.0. Independent audit skill for narrative, visual, shot and delivery continuity across live-action, animation and generative production. Install the `continuity-quality-control` folder as an Agent Skill, or upload its standalone ZIP in a compatible client. No paid tool or runtime dependency for normal use. Read SKILL.md first; references are loaded by task. The JSON contract is provisional and optional. The sample is fictional and illustrates a blocked preflight; no media was generated or reviewed. Repository-level validators check schemas and illustrative cross-package links only. Apache-2.0 for original materials. See third-party notices and sources. No claim of live model testing or measured savings.

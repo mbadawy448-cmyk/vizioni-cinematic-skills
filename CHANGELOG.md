@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2026-12-02 (release candidate)
+- Add Continuity & Quality Control: narrative, assets, coverage, generative artifacts, delivery and evidence-based repair triage.
+- Add QC report contract and integrated fictional fixture spanning all five skills, plus cross-package structural checks.
+- Preserve all four earlier skill folders unchanged. No live model benchmark, paid generation, media assessment or measured savings.
+
 ## 0.4.0 — 2026-12-02 (release candidate)
 - Add cinematography: framing, optics, motion, exposure, lighting, color, virtual cameras, model-aware prompts and shot review.
 - Add shot-package schema and example; extend validator with cross-skill example ID and revision checks.

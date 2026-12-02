@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "episode_id": null,
+  "revision": "V01",
+  "story_revision": "S01",
+  "direction_revision": "D01",
+  "canon_revision": null,
+  "status": "proposed",
+  "approval_note": null,
+  "style_rules": [
+    "Matte surfaces with clear silhouettes."
+  ],
+  "assumptions": [
+    "Original fictional example; no images generated."
+  ],
+  "constraints": [
+    "No external generation authorized."
+  ],
+  "assets": [
+    {
+      "id": "A",
+      "type": "character",
+      "revision": "A01",
+      "parent_id": null,
+      "status": "proposed",
+      "approval_note": null,
+      "description": "Fictional character A, neutral identity anchor pending.",
+      "locks": [
+        "Round spectacle frames; retain approved proportions when set."
+      ],
+      "allowed_variation": [
+        "Expression per scene."
+      ],
+      "rights_constraints": [
+        "Original fictional design."
+      ],
+      "references": [
+        {
+          "id": "A-front",
+          "view": "neutral front",
+          "pointer": null,
+          "access": "unresolved",
+          "rights_note": "No image exists yet.",
+          "status": "proposed"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "A-look",
+      "type": "costume",
+      "revision": "L01",
+      "parent_id": "A",
+      "status": "proposed",
+      "approval_note": null,
+      "description": "Plain teal coat.",
+      "locks": [
+        "Single front closure."
+      ],
+      "allowed_variation": [
+        "Fabric folds during movement."
+      ],
+      "rights_constraints": [],
+      "references": [],
+      "dependencies": [
+        {
+          "asset_id": "A",
+          "revision": "A01"
+        }
+      ]
+    },
+    {
+      "id": "ROOM",
+      "type": "environment",
+      "revision": "R01",
+      "parent_id": null,
+      "status": "proposed",
+      "approval_note": null,
+      "description": "Small fictional room, table next to door.",
+      "locks": [
+        "Table-door adjacency."
+      ],
+      "allowed_variation": [
+        "Time-of-day lighting."
+      ],
+      "rights_constraints": [],
+      "references": [],
+      "dependencies": []
+    },
+    {
+      "id": "BOX",
+      "type": "prop",
+      "revision": "P01",
+      "parent_id": null,
+      "status": "proposed",
+      "approval_note": null,
+      "description": "Small hinged box.",
+      "locks": [
+        "Lid hinge at rear."
+      ],
+      "allowed_variation": [
+        "Open or closed state."
+      ],
+      "rights_constraints": [],
+      "references": [],
+      "dependencies": []
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "SC01",
+      "asset_ids": [
+        "A",
+        "A-look",
+        "ROOM",
+        "BOX"
+      ],
+      "state_notes": [
+        "Box begins closed."
+      ],
+      "status": "proposed",
+      "approval_note": null
+    }
+  ],
+  "open_questions": [
+    "Approve anchor and appearance before generation."
+  ],
+  "sources": []
+}

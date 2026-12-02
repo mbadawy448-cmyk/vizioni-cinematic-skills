@@ -1,0 +1,12 @@
+# Audio, subtitles, safety and final delivery
+
+First record the actual delivery target and current official requirements: container, codec, frame size/aspect, frame rate, color space/HDR signaling, audio channel layout, sample rate, loudness target if specified, caption format and language. Platform recommendations are not universal production requirements; never claim Netflix or YouTube compliance merely because a file plays. Inspect media metadata only if a trusted tool/file is available; otherwise mark it unchecked. Do not invent measurements.
+
+## Picture and sound
+Watch the actual export in its intended presentation context when available. Check black/frozen/corrupt frames, unintended crop or bars, mismatched color, transition glitches, unintended visible artifacts, clipped text, logo spelling and legibility, cadence issues and visible reference drift. Check dialogue intelligibility, speaker continuity, lip-sync, audio pops/clipping, unwanted noise, music/SFX balance, scene transitions and missing channels. Check actual audio against the approved script and language, not a guessed transcript. If only frames exist, audio and motion cannot pass.
+
+## Timed text and accessibility
+Check captions against actual dialogue, language, punctuation, timing, readability, speaker attribution where needed and relevant non-speech cues. Check contrast and text placement against the target frame. For intense flashing, use appropriate qualified testing or analysis; W3C WCAG 2.3.1 is a useful web accessibility reference, not proof of broadcast or platform compliance. Avoid gratuitous repeated flashes in family content; report suspected risks even when frequency cannot be measured. Check that family content follows the approved audience and safety brief; confirm privacy/rights and publishing permission separately. Do not expose minors' personal photos or identifying information in reports intended for public distribution.
+
+## Verification categories
+Plan review, sampled visual review, full playback, metadata inspection, audio inspection and technical measurements are different evidence levels. Record what was inspected and what remains unverified. Delivery-ready requires the agreed scope to be checked, blocking defects resolved or explicitly rejected as nonissues with evidence, and release authorization by the accountable owner. An editorial waiver cannot override rights or safety obligations.
