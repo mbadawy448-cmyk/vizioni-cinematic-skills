@@ -201,6 +201,37 @@ def validate_integrated_fixture():
     assert qc['verdict'] == 'blocked' and any(a['status'] != 'approved' for a in assets.values())
     print('PASS integrated preflight: five schemas, shared revisions, scene/asset/beat/coverage IDs and QC gate checked')
 
+
+def validate_orchestration():
+    folder = ROOT / 'skills/production-orchestrator/assets'
+    schema = json.loads((folder / 'production-manifest.schema.json').read_text())
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    example = json.loads((folder / 'production-manifest.example.json').read_text())
+    validator.validate(example)
+    assert not validator.is_valid(dict(example, publication='automatic'))
+    fixture = ROOT / 'examples/integrated-preflight'
+    for p in example['packages']:
+        base = 'qc-report' if p['role'] == 'qc' else p['role'] + '-package'
+        data = json.loads((fixture / (base + '.json')).read_text())
+        for key in ('project_id','episode_id','canon_revision'):
+            assert example[key] == data[key]
+        assert p['revision'] == data['revision'] and p['status'] == data['status']
+    assert len({p['role'] for p in example['packages']}) == len(example['packages']) == 5
+    stages = {s['id']: s for s in example['stages']}
+    assert len(stages) == len(example['stages'])
+    def visit(sid, active):
+        assert sid in stages and sid not in active
+        for dep in stages[sid]['dependencies']:
+            visit(dep, active | {sid})
+    for sid in stages:
+        visit(sid, set())
+    assert stages['preflight']['status'] == stages['generate']['status'] == 'blocked'
+    assert example['blockers'] and not example['jobs'] and not example['approvals']
+    invalid = dict(example, approvals=[dict(id='A',scope_ids=['generate'],input_revisions=['C01'],status='granted',evidence=None,provider=None,account=None,unit=None,ceiling=None,expires_at=None)])
+    assert not validator.is_valid(invalid)
+    print('PASS orchestration: schema, fixture revisions, dependencies and manual publication gate checked')
+
 if __name__ == '__main__':
     folders = sorted(p.parent for p in (ROOT / 'skills').glob('*/SKILL.md'))
     assert folders, 'No skills found'
@@ -208,3 +239,4 @@ if __name__ == '__main__':
         validate(folder)
 
     validate_integrated_fixture()
+    validate_orchestration()

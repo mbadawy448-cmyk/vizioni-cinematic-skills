@@ -1,6 +1,7 @@
 # Release checklist
-- Confirm owner approval of name, Apache-2.0 license and public content before publishing.
-- Review source links/rights, private-data exclusions, frontmatter, package layout and schema.
-- Run local validator; check CI after publishing. Do not claim unperformed model evaluation.
-- Create a repository and commit this source; use a v0.1.0 tag only after approval. Attach the standalone Claude ZIP to the release. Keep private project assets in a separate private workspace.
-- For future skills, use their own valid Agent Skills folders, shared versioned exchange contract and explicit role boundaries. Keep backward-compatible schema changes within the chosen version policy; document breaking changes and migration.
+
+- Confirm owner authorization for public source and license; exclude private data and third-party content.
+- Run python tools/validate.py; confirm GitHub Actions structural checks. No claim of model testing or measured savings.
+- Run python tools/package_release.py to generate one ZIP per skill and SHA256SUMS in dist/. Each ZIP contains exactly one skill folder. Source archives are separate.
+- For v0.6.0 use the Publish skill pre-release workflow. It can run on the explicitly versioned push or be dispatched manually on main. It validates before packaging, creates a GitHub pre-release only if that tag does not already have a release, and never replaces existing release assets. Review Actions and the Releases page; if disabled or blocked, create the pre-release manually with the generated assets and release/notes-v0.6.0.md. Do not label it stable or latest.
+- Change the version and notes deliberately for a new release; review workflow permissions. Keep the five specialist contracts backward compatible within their version policy.

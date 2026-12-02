@@ -9,3 +9,4 @@ private/
 private-assets/
 production-assets/
 *.zip
+dist/

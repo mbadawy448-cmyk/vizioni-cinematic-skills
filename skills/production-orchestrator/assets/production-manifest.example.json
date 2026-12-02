@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "episode_id": null,
+  "canon_revision": null,
+  "revision": "M01",
+  "mode": "semi-automated",
+  "publication": "manual-owner-only",
+  "packages": [
+    {
+      "role": "story",
+      "revision": "S01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "direction",
+      "revision": "D01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "visual",
+      "revision": "V01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "shot",
+      "revision": "C01",
+      "status": "proposed",
+      "locator": null
+    },
+    {
+      "role": "qc",
+      "revision": "Q01",
+      "status": "proposed",
+      "locator": null
+    }
+  ],
+  "stages": [
+    {
+      "id": "preflight",
+      "owner": "continuity-quality-control",
+      "status": "blocked",
+      "dependencies": [],
+      "approval_id": null,
+      "note": "QC Q01 blocks on unresolved visual reference A-front."
+    },
+    {
+      "id": "generate",
+      "owner": "production-orchestrator",
+      "status": "blocked",
+      "dependencies": [
+        "preflight"
+      ],
+      "approval_id": null,
+      "note": "No generation approved."
+    },
+    {
+      "id": "assemble",
+      "owner": "local-editor",
+      "status": "planned",
+      "dependencies": [
+        "generate"
+      ],
+      "approval_id": null,
+      "note": "No footage supplied."
+    },
+    {
+      "id": "delivery",
+      "owner": "continuity-quality-control",
+      "status": "planned",
+      "dependencies": [
+        "assemble"
+      ],
+      "approval_id": null,
+      "note": "Owner uploads manually."
+    }
+  ],
+  "approvals": [],
+  "budgets": [],
+  "jobs": [],
+  "blockers": [
+    "QC Q01: resolve and approve identity reference A-front."
+  ],
+  "next_action": "Return to art direction for reference approval; do not generate."
+}

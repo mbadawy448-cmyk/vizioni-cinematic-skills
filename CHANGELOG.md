@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2026-12-02 (pre-release)
+- Add lightweight production orchestrator with scoped approvals, revision tracking, budget/job ledger and manual publication policy.
+- Add getting-started guide, release packaging and pre-release workflow with independent ZIPs and checksums.
+- Preserve five specialist skill folders. No live model benchmark, paid generation, autonomous editor or YouTube upload.
+
 ## 0.5.0 — 2026-12-02 (release candidate)
 - Add Continuity & Quality Control: narrative, assets, coverage, generative artifacts, delivery and evidence-based repair triage.
 - Add QC report contract and integrated fictional fixture spanning all five skills, plus cross-package structural checks.
