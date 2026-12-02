@@ -1,0 +1,4 @@
+# Third-party notices and provenance
+This skill contains original instructions, examples, templates and schema. It links to external work; it does not include copied upstream code, skill text, book extracts, images, or scripts. External content remains under its respective rights. See `references/sources.md` for specific links and inspection limits.
+
+The upstream jtydhr88/screenwriting-skills project is MIT-licensed for original contributions; its NOTICE excludes third-party quotations and translations. We do not redistribute those materials. Anthropic skill-creator and Agent Skills documentation were consulted as engineering references, not bundled. Mention of products is descriptive, not endorsement or affiliation. If a future contribution copies upstream material, preserve its applicable license and attribution and check third-party rights before merging.

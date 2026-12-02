@@ -1,0 +1,30 @@
+# Sources, evidence and limitations
+Reviewed 2026-12-02. This is a curated bibliography, not a claim to have read every full text or to have validated this skill empirically. Guidance is newly written; no third-party passages or script excerpts are redistributed. Evidence IDs are used in the reference guides. Use the original source for details, study populations and limitations.
+
+## Research evidence
+| ID | Source and access | Interpretation / limits |
+|---|---|---|
+| E1 | Trabasso & van den Broek (1985), Causal Thinking and the Representation of Narrative Events. [ERIC abstract](https://eric.ed.gov/?id=EJ323878) | Causal connectivity relates to understanding/recall; not a fixed screenplay formula. |
+| E2 | Green & Brock (2000), The role of transportation in the persuasiveness of public narratives. [DOI](https://doi.org/10.1037/0022-3514.79.5.701), [abstract](https://pubmed.ncbi.nlm.nih.gov/11079236/) | Experiments on absorption and story-consistent beliefs; not a guarantee of retention, learning, or children's response. |
+| E3 | Narrative transportation: A systematic literature review and future research agenda (2024). [DOI](https://doi.org/10.1002/mar.22011) — indexed abstract/snippet | Broader synthesis in marketing; indirect for screenplay design. |
+| E4 | Fisch (2000), A Capacity Model of Children's Comprehension of Educational Content on Television. [DOI](https://doi.org/10.1207/S1532785XMEP0201_4) — abstract | Theoretical account of competing narrative and educational processing; integrate rather than bolt on lessons. |
+| E5 | Teaching With Televised Stories: A Story-Focused Narrative Preview Supports Learning in Young Children (2020). [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/32697340/) | Preschool study of previewing an educational math episode; do not generalize to all stories. |
+| E6 | Structure and strategies in children's educational television (2010). [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/20840242/) | Research on program structure/learning strategies and comprehension/vocabulary; context-specific. |
+| E7 | A Systematic Review on Narrative Transportation in Children (online 25 May 2026). [DOI](https://doi.org/10.1080/02568543.2026.2678269) — indexed abstract/snippet | Child-specific research agenda; no claim of a universal engagement rule. |
+| E8 | Focus on Facts, Not Fiction: Integrating Educational Television with Hands-On Learning (2026). [DOI](https://doi.org/10.1080/15213269.2026.2632204) — indexed excerpt | Science television paired with an activity; cannot infer that all fiction is inferior. |
+| E9 | Which Interactive Features in Children's Digital Picture Books Promote Reading Comprehension? A Meta-Analysis (online 2025). [DOI](https://doi.org/10.1080/10409289.2025.2571978) — indexed excerpt | Story-aligned interaction is a useful design question; books are not linear video. |
+| E10 | Negotiating educational value in children's media: A Design-Cycle Framework from a U.S. public media production (online 3 Nov 2026). [DOI](https://doi.org/10.1080/17482798.2026.2757256) — indexed excerpt only; full-text access failed | Recent production framework candidate; not used to assert specific effects or requirements. |
+
+## Professional and platform guidance
+- P1: Academy Nicholl [Screenwriting Resources](https://www.oscars.org/nicholl/screenwriting-resources): conventional format, acknowledging variation. Professional guidance rather than empirical law.
+- P2: YouTube [Kids & family quality principles](https://support.google.com/youtube/answer/10774223), [YouTube Kids policies](https://support.google.com/youtube/answer/10938174). Platform guidance may change; recheck before publication.
+- Further reading, not claimed as fully inspected in this release: Robert McKee, *Story* and *Dialogue*; John Truby, *The Anatomy of Story*; Lajos Egri, *The Art of Dramatic Writing*; Syd Field, *Screenplay*; Blake Snyder, *Save the Cat!*. These offer different craft frameworks, not experimentally established universal rules. No text from these books is included.
+
+## Engineering and upstream inspiration
+- [Agent Skills specification](https://agentskills.io/specification): directory layout, metadata, progressive loading, relative references.
+- [Anthropic custom skills documentation](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills): ZIP layout and skill authoring.
+- [Anthropic skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator): engineering reference, not bundled.
+- [jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills): repository overview, [workflow](https://github.com/jtydhr88/screenwriting-skills/blob/main/plugins/screenwriting/skills/sw-workflow/SKILL.md), [dialogue](https://github.com/jtydhr88/screenwriting-skills/blob/main/plugins/screenwriting/skills/sw-dialogue/SKILL.md), [structure](https://github.com/jtydhr88/screenwriting-skills/blob/main/plugins/screenwriting/skills/sw-story-structure/SKILL.md), [series](https://github.com/jtydhr88/screenwriting-skills/blob/main/plugins/screenwriting/skills/sw-series-engine-bible/SKILL.md), [NOTICE](https://github.com/jtydhr88/screenwriting-skills/blob/main/NOTICE). Reviewed public project documentation and selected visible skill content, not an exhaustive audit. Informed separation of workflow and craft; original implementation here. Upstream MIT applies to its original contributions, not its third-party quotes/translations. No upstream files, templates or extracts bundled.
+
+## Evidence policy
+Classify new material as empirical evidence (report population and method), theory, professional convention, platform policy or editorial heuristic. Use the strongest applicable evidence, not publication date alone. Avoid fabricated citations, unsupported effect sizes, universal timing claims or promising guaranteed learning/retention. Verify new sources before adding them, summarize in original words, and record access level. This release has static package validation only, no comparative model or audience evaluation.

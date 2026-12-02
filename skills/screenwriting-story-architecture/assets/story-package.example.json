@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "DEMO-01",
+  "revision": "draft-01",
+  "canon_revision": null,
+  "episode_id": null,
+  "title": "The Stuck Gate",
+  "format": "short animation",
+  "audience": "family; illustrative only",
+  "language": "en",
+  "status": "draft",
+  "approval_note": null,
+  "requested_seconds": 30,
+  "estimated_seconds": 18,
+  "timing_assumptions": [
+    "Estimated; action and dialogue overlap."
+  ],
+  "constraints": [
+    "No unsafe imitation."
+  ],
+  "assumptions": [
+    "Fictional sample only."
+  ],
+  "character_ids": [
+    "CHAR-01",
+    "CHAR-02"
+  ],
+  "scenes": [
+    {
+      "id": "SC-01",
+      "heading": "INT. WORKSHOP - DAY",
+      "purpose": "Show coordinated action.",
+      "character_ids": [
+        "CHAR-01",
+        "CHAR-02"
+      ],
+      "location_id": "LOC-01",
+      "asset_ids": [
+        "PROP-01"
+      ],
+      "action": "Two explorers coordinate a lever and a gate.",
+      "dialogue": [
+        {
+          "id": "DL-01",
+          "speaker_id": "CHAR-02",
+          "text": "On three. Together.",
+          "language": "en",
+          "delivery_note": null,
+          "estimated_seconds": 2
+        }
+      ],
+      "entry_state": [
+        "Gate stuck."
+      ],
+      "exit_state": [
+        "Gate opens."
+      ],
+      "dependencies": [],
+      "setup_ids": [],
+      "payoff_ids": [],
+      "estimated_seconds": 18,
+      "status": "draft",
+      "approval_note": null,
+      "objective": "Open the gate.",
+      "resistance": "The latch is stuck and uncoordinated effort makes it slip.",
+      "turning_choice": "Coordinate the push and lever.",
+      "emotional_intent": "Frustration gives way to relief."
+    }
+  ],
+  "decisions": [],
+  "open_questions": [
+    "Final duration not approved."
+  ],
+  "sources": []
+}

@@ -1,0 +1,2 @@
+# Security and privacy
+Do not place secrets, access tokens, private production files, images or identifying details of children in commits, issues or examples. The skill itself needs no network or runtime scripts. Review additions that introduce scripts or tools; no unapproved external actions. Report vulnerabilities privately via the repository's security reporting feature if enabled; otherwise contact the maintainer privately. Do not post sensitive evidence publicly. No security contact or reporting channel is configured by this source package.
