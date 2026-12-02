@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.venv/
+.DS_Store
+private/
+private-assets/
+production-assets/
+*.zip
