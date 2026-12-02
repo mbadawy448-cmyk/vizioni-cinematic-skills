@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 — 2026-12-02 (release candidate)
+- Add cinematography: framing, optics, motion, exposure, lighting, color, virtual cameras, model-aware prompts and shot review.
+- Add shot-package schema and example; extend validator with cross-skill example ID and revision checks.
+- No live Claude install, model benchmark, paid media generation or measured token/credit savings.
+
 ## 0.3.0 — 2026-12-02 (release candidate)
 - Add art-direction-visual-development: character and costume sheets, reusable environments, visual identity, rights-aware references, asset revisions and structured handoff.
 - Extend static validator for the visual contract and dependency checks.

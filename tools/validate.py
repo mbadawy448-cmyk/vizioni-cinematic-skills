@@ -89,6 +89,46 @@ def validate(folder):
                 assert all(assets[aid]['status'] == 'approved' for aid in scene['asset_ids'])
         if example['status'] == 'approved':
             assert all(s['status'] == 'approved' for s in example['scenes'])
+    shot_schema = folder / 'assets/shot-package.schema.json'
+    if shot_schema.exists():
+        schema = json.loads(shot_schema.read_text())
+        Draft202012Validator.check_schema(schema)
+        example = json.loads((folder / 'assets/shot-package.example.json').read_text())
+        validator = Draft202012Validator(schema)
+        validator.validate(example)
+        assert not validator.is_valid(dict(example, status='approved', approval_note=None))
+        shots = {shot['shot_id']: shot for shot in example['shots']}
+        assert len(shots) == len(example['shots'])
+        def check_shot(sid, active):
+            assert sid not in active, f'Cyclic shot dependency: {sid}'
+            shot = shots[sid]
+            assert len({a['asset_id'] for a in shot['assets']}) == len(shot['assets'])
+            assert not validator.is_valid(dict(example, shots=[dict(shot, status='approved', approval_note=None)]))
+            for dep in shot['dependencies']:
+                check_shot(dep, active | {sid})
+        for sid in shots:
+            check_shot(sid, set())
+        if example['status'] == 'approved':
+            assert all(s['status'] == 'approved' for s in example['shots'] if s['priority'] == 'essential')
+        # Check the illustrative package against the existing fictional upstream examples.
+        upstream = ROOT / 'skills'
+        direction = json.loads((upstream / 'cinematic-directing/assets/direction-package.example.json').read_text())
+        visual = json.loads((upstream / 'art-direction-visual-development/assets/visual-package.example.json').read_text())
+        assert example['project_id'] == direction['project_id'] == visual['project_id']
+        assert example['story_revision'] == direction['story_revision'] == visual['story_revision']
+        assert example['direction_revision'] == direction['revision'] == visual['direction_revision']
+        assert example['visual_revision'] == visual['revision']
+        scenes = {s['scene_id']: s for s in direction['scenes']}
+        assets = {a['id']: a for a in visual['assets']}
+        for shot in shots.values():
+            scene = scenes[shot['scene_id']]
+            assert set(shot['beat_ids']) <= {b['id'] for b in scene['beats']}
+            assert set(shot['coverage_ids']) <= {c['id'] for c in scene['coverage']}
+            assert set(shot['character_ids']) <= set(scene['character_ids'])
+            for a in shot['assets']:
+                target = assets[a['asset_id']]
+                assert a['revision'] == target['revision']
+                assert set(a['reference_ids']) <= {r['id'] for r in target['references']}
     print(f'PASS {folder.name}: {len(raw.splitlines())} lines; description {len(meta["description"])} chars; links and applicable schema checked')
 
 if __name__ == '__main__':

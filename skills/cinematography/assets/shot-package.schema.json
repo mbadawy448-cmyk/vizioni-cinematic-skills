@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vizioni shot package v0.1",
+  "description": "Internal planning contract. Actual upstream IDs, approval and visual fidelity require independent checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "episode_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "story_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "direction_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "visual_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canon_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected"
+      ]
+    },
+    "approval_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capture_mode": {
+      "enum": [
+        "physical",
+        "virtual-3d",
+        "generative",
+        "hybrid",
+        "unknown"
+      ]
+    },
+    "delivery_aspect_ratio": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "estimated_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "look": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "scene_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "beat_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "coverage_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "enum": [
+              "essential",
+              "optional",
+              "alternate"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "character_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "asset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reference_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "asset_id",
+                "revision",
+                "reference_ids"
+              ]
+            }
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry_state": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exit_state": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "framing": {
+            "type": "string",
+            "minLength": 1
+          },
+          "camera_start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "camera_end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "movement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "screen_direction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "optics": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "filmback_width_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "focal_length_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "f_number": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "focus_distance_m": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "capture_fps": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "playback_fps": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "shutter_angle_deg": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "maximum": 360
+              },
+              "control_basis": {
+                "enum": [
+                  "physical-plan",
+                  "virtual-plan",
+                  "descriptive-only",
+                  "unknown"
+                ]
+              },
+              "focus_intent": {
+                "type": "string",
+                "minLength": 1
+              },
+              "motion_blur_intent": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "filmback_width_mm",
+              "focal_length_mm",
+              "f_number",
+              "focus_distance_m",
+              "capture_fps",
+              "playback_fps",
+              "shutter_angle_deg",
+              "control_basis",
+              "focus_intent",
+              "motion_blur_intent"
+            ]
+          },
+          "lighting_color": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimated_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "capability_notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "fallback": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "proposed",
+              "approved",
+              "rejected"
+            ]
+          },
+          "approval_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "shot_id",
+          "scene_id",
+          "beat_ids",
+          "coverage_ids",
+          "revision",
+          "priority",
+          "purpose",
+          "character_ids",
+          "assets",
+          "action",
+          "entry_state",
+          "exit_state",
+          "framing",
+          "camera_start",
+          "camera_end",
+          "movement",
+          "screen_direction",
+          "optics",
+          "lighting_color",
+          "estimated_seconds",
+          "dependencies",
+          "capability_notes",
+          "fallback",
+          "prompt",
+          "status",
+          "approval_note"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "approval_note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "episode_id",
+    "revision",
+    "story_revision",
+    "direction_revision",
+    "visual_revision",
+    "canon_revision",
+    "status",
+    "approval_note",
+    "capture_mode",
+    "delivery_aspect_ratio",
+    "requested_seconds",
+    "estimated_seconds",
+    "look",
+    "assumptions",
+    "constraints",
+    "shots",
+    "open_questions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

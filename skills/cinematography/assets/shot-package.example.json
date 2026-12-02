@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "demo-fiction",
+  "episode_id": null,
+  "revision": "C01",
+  "story_revision": "S01",
+  "direction_revision": "D01",
+  "visual_revision": "V01",
+  "canon_revision": null,
+  "status": "proposed",
+  "approval_note": null,
+  "capture_mode": "generative",
+  "delivery_aspect_ratio": "16:9",
+  "requested_seconds": 4,
+  "estimated_seconds": 4,
+  "look": "Soft window light from screen left; matte surfaces.",
+  "assumptions": [
+    "Illustrative fictional scene; no actual reference images or provider chosen."
+  ],
+  "constraints": [
+    "Preserve story and approved assets once confirmed; no paid generation."
+  ],
+  "shots": [
+    {
+      "shot_id": "SC01.SH01",
+      "scene_id": "SC01",
+      "beat_ids": [
+        "SC01.B01"
+      ],
+      "coverage_ids": [
+        "SC01.C01"
+      ],
+      "revision": "C01",
+      "priority": "essential",
+      "purpose": "Orient the space and reveal contents.",
+      "character_ids": [
+        "A"
+      ],
+      "assets": [
+        {
+          "asset_id": "A",
+          "revision": "A01",
+          "reference_ids": []
+        },
+        {
+          "asset_id": "A-look",
+          "revision": "L01",
+          "reference_ids": []
+        },
+        {
+          "asset_id": "ROOM",
+          "revision": "R01",
+          "reference_ids": []
+        },
+        {
+          "asset_id": "BOX",
+          "revision": "P01",
+          "reference_ids": []
+        }
+      ],
+      "action": "A lifts the box lid and pauses on noticing a note.",
+      "entry_state": [
+        "A beside table; box closed."
+      ],
+      "exit_state": [
+        "Box open; A looking at note."
+      ],
+      "framing": "Medium-wide to medium, eye level, table and doorway legible.",
+      "camera_start": "Stable medium-wide on established side.",
+      "camera_end": "Medium framing on A and box.",
+      "movement": "Slow straight push; settle on recognition.",
+      "screen_direction": "A faces screen right; retain table-door relation.",
+      "optics": {
+        "filmback_width_mm": null,
+        "focal_length_mm": null,
+        "f_number": null,
+        "focus_distance_m": null,
+        "capture_fps": null,
+        "playback_fps": null,
+        "shutter_angle_deg": null,
+        "control_basis": "descriptive-only",
+        "focus_intent": "A and note readable; no abrupt rack.",
+        "motion_blur_intent": "Natural gentle blur, readable hands."
+      },
+      "lighting_color": "Soft motivated window light from screen left.",
+      "estimated_seconds": 4,
+      "dependencies": [],
+      "capability_notes": [
+        "Reference images not yet available; tool support not verified."
+      ],
+      "fallback": "Locked wide and separate insert, subject to direction approval.",
+      "prompt": null,
+      "status": "proposed",
+      "approval_note": null
+    }
+  ],
+  "open_questions": [
+    "Confirm reference revisions and selected generation tool."
+  ]
+}
